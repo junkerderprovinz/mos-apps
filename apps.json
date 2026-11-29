@@ -127,6 +127,12 @@
   "lightcraft": {
     "category": ["Media"]
   },
+  "mariadb": {
+    "category": ["Utilities"],
+    "set": {
+      "requires": "Set the root password below before the first start. MariaDB reads it only when it creates the databases, so changing it here later has no effect. Generate one in the MOS terminal with: openssl rand -hex 24"
+    }
+  },
   "matrix": {
     "category": ["Network"]
   },
