@@ -44,11 +44,12 @@ def text(root, tag):
 
 def overview(root):
     # The XML indents its text and some templates carry Windows line endings,
-    # both of which the hub would show verbatim.
+    # both of which the hub would show verbatim. A template written on one line
+    # breaks its paragraphs with &#xD; alone, which the parser hands over as \r.
     value = text(root, "Overview")
     if value is None:
         return None
-    lines = [line.strip() for line in value.replace("\r", "").split("\n")]
+    lines = [line.strip() for line in value.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
     return "\n".join(lines).strip()
 
 
@@ -145,7 +146,10 @@ def convert(xml_path, overrides):
             devices.append({"name": name, "host": value, "container": target or value,
                             "description": description, "required": required})
         elif kind == "Label":
-            labels.append({"name": name, "key": target, "value": value, "description": description})
+            # MOS refuses to create a container from a template with an empty label, and the
+            # dashboard link is empty until the user knows the address.
+            if value:
+                labels.append({"name": name, "key": target, "value": value, "description": description})
 
     # A variable the MOS template needs in another form, or that the Unraid
     # template does not have at all.

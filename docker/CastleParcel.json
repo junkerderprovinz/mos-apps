@@ -175,12 +175,6 @@
   "devices": [],
   "labels": [
     {
-      "name": "Dashboard Link",
-      "key": "homepage.href",
-      "value": "",
-      "description": "The address you open CastleParcel at in your browser, for example http://192.168.1.10:3000/. Dashboards that read container labels link to it."
-    },
-    {
       "name": "Dashboard Group",
       "key": "homepage.group",
       "value": "Tools",

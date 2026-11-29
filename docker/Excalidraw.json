@@ -75,12 +75,6 @@
   "devices": [],
   "labels": [
     {
-      "name": "Dashboard Link",
-      "key": "homepage.href",
-      "value": "",
-      "description": "The address you open Excalidraw at in your browser, for example https://192.168.1.10:443/. Dashboards that read container labels link to it."
-    },
-    {
       "name": "Dashboard Group",
       "key": "homepage.group",
       "value": "Productivity",

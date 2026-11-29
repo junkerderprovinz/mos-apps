@@ -18,7 +18,7 @@
   "project": "https://github.com/versity/versitygw",
   "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
   "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/versitygw/README.md",
-  "description": "Puts an S3 API in front of a folder you already have. Point it at a share and every file in it is an S3 object, readable over S3 and over SMB or NFS at the same time - no import, no second copy, no migration. Unlike an object store such as Garage or SeaweedFS, this one brings no storage of its own: your array stays the storage, and the bucket is a directory.Buckets are the top-level folders under the mapped path, objects are the files inside them. Ships an optional web interface for browsing and for managing accounts.Detailed README (setup, credentials, what works and what does not): https://github.com/junkerderprovinz/unraid-apps/blob/main/versitygw/README.md",
+  "description": "Puts an S3 API in front of a folder you already have. Point it at a share and every file in it is an S3 object, readable over S3 and over SMB or NFS at the same time - no import, no second copy, no migration. Unlike an object store such as Garage or SeaweedFS, this one brings no storage of its own: your array stays the storage, and the bucket is a directory.\n\nBuckets are the top-level folders under the mapped path, objects are the files inside them. Ships an optional web interface for browsing and for managing accounts.\n\nDetailed README (setup, credentials, what works and what does not): https://github.com/junkerderprovinz/unraid-apps/blob/main/versitygw/README.md",
   "donate": "https://buymeacoffee.com/junkerderprovinz",
   "requires": "Nothing beyond a folder to serve. Pick the access and secret key yourself before the first start - they are the root S3 credentials and the container will not start without them.",
   "paths": [
@@ -192,12 +192,6 @@
   ],
   "devices": [],
   "labels": [
-    {
-      "name": "Dashboard Link",
-      "key": "homepage.href",
-      "value": "",
-      "description": "The address you open VersityGW at in your browser, for example http://192.168.1.10:7071/. Dashboards that read container labels link to it."
-    },
     {
       "name": "Dashboard Group",
       "key": "homepage.group",

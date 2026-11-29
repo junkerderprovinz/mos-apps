@@ -18,7 +18,7 @@
   "project": "https://pocket-id.org",
   "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
   "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/pocket-id/README.md",
-  "description": "A small OpenID Connect provider that signs people in with passkeys instead of passwords. Put it in front of the apps on your server that support OIDC login, from the photo library to the dashboards, and all of them share one login: a fingerprint, a face or a security key. Nobody has a password left to reuse or leak.Users, groups and the apps allowed to sign in are managed in the web interface. Data lives in SQLite in the appdata folder unless you point it at PostgreSQL.Browsers only create passkeys over HTTPS, so Pocket ID belongs behind a reverse proxy with a real domain. After the first start, open https://your-domain/setup and create the admin account with your passkey.Detailed README (reverse proxy, first admin, connecting an app): https://github.com/junkerderprovinz/unraid-apps/blob/main/pocket-id/README.md",
+  "description": "A small OpenID Connect provider that signs people in with passkeys instead of passwords. Put it in front of the apps on your server that support OIDC login, from the photo library to the dashboards, and all of them share one login: a fingerprint, a face or a security key. Nobody has a password left to reuse or leak.\n\nUsers, groups and the apps allowed to sign in are managed in the web interface. Data lives in SQLite in the appdata folder unless you point it at PostgreSQL.\n\nBrowsers only create passkeys over HTTPS, so Pocket ID belongs behind a reverse proxy with a real domain. After the first start, open https://your-domain/setup and create the admin account with your passkey.\n\nDetailed README (reverse proxy, first admin, connecting an app): https://github.com/junkerderprovinz/unraid-apps/blob/main/pocket-id/README.md",
   "donate": "https://buymeacoffee.com/junkerderprovinz",
   "requires": "A domain with HTTPS in front of the container, for example through Nginx Proxy Manager. Passkeys do not work over plain HTTP or a bare IP address. Generate the encryption key before the first start and keep a copy somewhere safe: without it the stored data cannot be read.",
   "paths": [
@@ -176,12 +176,6 @@
   ],
   "devices": [],
   "labels": [
-    {
-      "name": "Dashboard Link",
-      "key": "homepage.href",
-      "value": "",
-      "description": "The address you open Pocket ID at in your browser, for example http://192.168.1.10:1411/. Dashboards that read container labels link to it."
-    },
     {
       "name": "Dashboard Group",
       "key": "homepage.group",

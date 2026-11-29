@@ -17,7 +17,7 @@
   "project": "https://qdrant.tech",
   "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
   "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
-  "description": "Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds. RAG pipelines look up their context there, and AI agents keep their long-term memory in it. This is the official qdrant/qdrant image, with the HTTP API and the web dashboard on port 6333 and gRPC on port 6334.Both folders Qdrant writes to are mapped to appdata: the collections in /qdrant/storage and the snapshots in /qdrant/snapshots. A snapshot you take lands next to your data and in your backups instead of inside the container, where the next update would delete it.Set an API key before you store anything. Without one, anyone on your network can read, change and delete every collection. Clients send the key in the api-key header or as a bearer token, and the dashboard asks for it once. A second, read-only key is there for apps that only search. The anonymous usage report Qdrant sends by default is turned off.Compared with the other Qdrant template in Community Applications, this one adds the gRPC port, the snapshots folder, fields for both API keys, the telemetry switch, a WebUI link to the dashboard and labels for dashboards such as Homepage and Glance.Detailed README (API key, connecting a client, snapshots and backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
+  "description": "Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds. RAG pipelines look up their context there, and AI agents keep their long-term memory in it. This is the official qdrant/qdrant image, with the HTTP API and the web dashboard on port 6333 and gRPC on port 6334.\n\nBoth folders Qdrant writes to are mapped to appdata: the collections in /qdrant/storage and the snapshots in /qdrant/snapshots. A snapshot you take lands next to your data and in your backups instead of inside the container, where the next update would delete it.\n\nSet an API key before you store anything. Without one, anyone on your network can read, change and delete every collection. Clients send the key in the api-key header or as a bearer token, and the dashboard asks for it once. A second, read-only key is there for apps that only search. The anonymous usage report Qdrant sends by default is turned off.\n\nCompared with the other Qdrant template in Community Applications, this one adds the gRPC port, the snapshots folder, fields for both API keys, the telemetry switch, a WebUI link to the dashboard and labels for dashboards such as Homepage and Glance.\n\nDetailed README (API key, connecting a client, snapshots and backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
   "donate": "https://buymeacoffee.com/junkerderprovinz",
   "requires": "Set an API key below before you store anything. Without one, anyone on your network can read and delete your collections. Generate one in the MOS terminal with: openssl rand -hex 32",
   "paths": [
@@ -92,12 +92,6 @@
   ],
   "devices": [],
   "labels": [
-    {
-      "name": "Dashboard Link",
-      "key": "homepage.href",
-      "value": "",
-      "description": "The address you open Qdrant at in your browser, for example http://192.168.1.10:6333/dashboard. Dashboards that read container labels link to it."
-    },
     {
       "name": "Dashboard Group",
       "key": "homepage.group",
