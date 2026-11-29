@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/mos-apps/actions/workflows/generate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/mos-apps/generate.yml?branch=main&label=Generate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Generate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-48-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-49-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/mos-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/mos-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://github.com/mos-nas/mos-releases"><img src="https://img.shields.io/badge/MOS-Hub-1a1a1a?style=for-the-badge&logoColor=white" alt="MOS Hub" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -296,6 +296,13 @@ The HTTP/JSON document database behind Obsidian LiveSync, on the official 3.x im
 
 **[GitHub-Runner](https://github.com/junkerderprovinz/github-runner#readme)** · [Docker compose](https://github.com/junkerderprovinz/github-runner/blob/main/compose.yaml)<br>
 Self-hosted GitHub Actions runners for several repositories of a personal account in one container, removed from GitHub again when it stops.
+
+<br clear="all">
+
+<img src=".github/readme-icons/milvus.png" width="84" align="left" alt="Milvus">
+
+**[Milvus](https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/compose.yaml)<br>
+The vector database for large collections, run as one container with embedded etcd and local storage, with sign-in on and everything in appdata.
 
 <br clear="all">
 

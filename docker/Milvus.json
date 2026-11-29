@@ -1,0 +1,170 @@
+{
+  "name": "Milvus",
+  "repo": "milvusdb/milvus:v3.0.7",
+  "registry": "https://hub.docker.com/r/milvusdb/milvus",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--user 0:0 --security-opt seccomp=unconfined --health-cmd=\"curl -f http://localhost:9091/healthz\" --health-interval=30s --health-start-period=90s --health-timeout=20s --health-retries=3",
+  "post_parameters": "sh -c 'mkdir -p /var/lib/milvus/configs && (cd /var/lib/milvus/configs && { [ -f embedEtcd.yaml ] || printf \"%s\\n\" \"listen-client-urls: http://0.0.0.0:2379\" \"advertise-client-urls: http://0.0.0.0:2379\" \"quota-backend-bytes: 4294967296\" \"auto-compaction-mode: revision\" \"auto-compaction-retention: \\\"1000\\\"\" > embedEtcd.yaml; } && { [ -f user.yaml ] || echo \"# Extra config to override default milvus.yaml\" > user.yaml; }) && find /var/lib/milvus ! -user milvus -exec chown milvus:milvus {} + && ln -sf /var/lib/milvus/configs/user.yaml /milvus/configs/user.yaml && exec env -u LD_PRELOAD setpriv --reuid=milvus --regid=milvus --init-groups env LD_PRELOAD=/milvus/lib/libjemalloc.so milvus run standalone'",
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:9091]/webui/",
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/milvus.png",
+  "category": [
+    "Utilities"
+  ],
+  "project": "https://milvus.io",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md",
+  "description": "Milvus is a vector database built for large collections, from a few thousand to billions of embeddings. RAG pipelines, image search and recommendation systems keep their vectors there. This template runs the official milvusdb/milvus image as a single container, the way Milvus's own standalone_embed.sh script does: etcd runs embedded and the data is stored on local disk, so no separate etcd or MinIO container is needed.\n\nPort 19530 serves the gRPC and REST API. Port 9091 serves the built-in web UI at /webui/ and the health check.\n\nEverything lives in /var/lib/milvus, which is mapped to appdata: the data, the embedded etcd, and the two config files the container writes on its first start. Add your own settings to configs/user.yaml there and restart.\n\nSign-in is required. The root password is set once, on the first start, from the field below.\n\nPlan for at least 2 GB of RAM. An empty Milvus starts with a few hundred MB, but every collection you load is held in memory together with its index.\n\nThe container starts as root only to write the config files and hand the data folder to the milvus user, as the script's preparation step does, and then runs Milvus as that user.\n\nThe tag is pinned to a 3.0 release. Change it to a newer 3.0 release to update.\n\nDetailed README (first start, connecting, web UI, backups, updating): https://github.com/junkerderprovinz/unraid-apps/blob/main/milvus/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Set a root password below before the first start. Milvus reads it only when it creates the root user. Plan for at least 2 GB of RAM: every collection you load is held in memory.",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/milvus",
+      "container": "/var/lib/milvus",
+      "mode": "rw",
+      "description": "Collections, indexes, the embedded etcd and the configs folder with embedEtcd.yaml and user.yaml. Keep it mapped, and keep it on a pool such as the cache rather than the array.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "API Port",
+      "host": "19530",
+      "container": "19530",
+      "protocol": "tcp",
+      "description": "The gRPC and REST API. pymilvus, the other client libraries and tools such as Attu connect here.",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "WebUI / Health Port",
+      "host": "9091",
+      "container": "9091",
+      "protocol": "tcp",
+      "description": "The built-in web UI at /webui/, the health check at /healthz and the metrics.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "Root Password",
+      "key": "COMMON_SECURITY_DEFAULTROOTPASSWORD",
+      "value": null,
+      "description": "Required. The password of the root user, at least 6 characters, set when Milvus creates it on the first start. Changing the field later does nothing: change the password with a client instead. Generate one with: openssl rand -hex 24",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Authentication",
+      "key": "COMMON_SECURITY_AUTHORIZATIONENABLED",
+      "value": "true",
+      "description": "Every client has to sign in with a user name and password. With false, anyone on your network can read and delete your collections.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Embedded etcd",
+      "key": "ETCD_USE_EMBED",
+      "value": "true",
+      "description": "Runs etcd inside the Milvus process instead of in a container of its own.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "etcd Data",
+      "key": "ETCD_DATA_DIR",
+      "value": "/var/lib/milvus/etcd",
+      "description": "Where the embedded etcd keeps its data, inside the mapped folder.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "etcd Config",
+      "key": "ETCD_CONFIG_PATH",
+      "value": "/var/lib/milvus/configs/embedEtcd.yaml",
+      "description": "The embedded etcd's settings. The container writes the file on its first start if it is missing.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Storage Type",
+      "key": "COMMON_STORAGETYPE",
+      "value": "local",
+      "description": "local keeps the data on disk in the mapped folder instead of in MinIO or S3.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Deploy Mode",
+      "key": "DEPLOY_MODE",
+      "value": "STANDALONE",
+      "description": "One process runs every Milvus component.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Milvus under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Milvus",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Vector database for large collections",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Milvus",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/milvus/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Vector database for large collections",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}
