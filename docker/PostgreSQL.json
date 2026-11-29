@@ -1,0 +1,121 @@
+{
+  "name": "PostgreSQL",
+  "repo": "pgvector/pgvector:pg19",
+  "registry": "https://hub.docker.com/r/pgvector/pgvector",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--shm-size=1g",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/postgresql.png",
+  "category": [
+    "Utilities"
+  ],
+  "project": "https://www.postgresql.org",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/postgresql/README.md",
+  "description": "PostgreSQL is the relational database that many self-hosted apps expect, from n8n and Matrix to Immich and Nextcloud. This template runs PostgreSQL 19 on the official pgvector/pgvector image, which is the stock PostgreSQL image with the pgvector extension added. The same server can then also store embeddings and run similarity searches for RAG pipelines and AI tools. It listens on port 5432.\n\nThe data folder is mapped at /var/lib/postgresql. From PostgreSQL 18 on, the image keeps its cluster one level further down, in /var/lib/postgresql/19/docker, and a container that maps the old /var/lib/postgresql/data no longer starts. With the parent folder mapped, the next major version can sit next to this one when you upgrade.\n\nSet the superuser password before the first start. PostgreSQL reads it only when it creates the cluster, so changing the field later does nothing. Vectors are switched off until you run CREATE EXTENSION vector; once in each database that needs them.\n\nThe tag stays on pg19, because a move to PostgreSQL 20 needs pg_upgrade or a dump and restore. Updates within 19 arrive with a normal Force Update.\n\nDetailed README (first start, connecting, pgvector, backups, upgrading): https://github.com/junkerderprovinz/unraid-apps/blob/main/postgresql/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Set the superuser password below before the first start. PostgreSQL reads it only when it creates the database, so changing it here later has no effect. Generate one in the MOS terminal with: openssl rand -hex 24",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/postgresql",
+      "container": "/var/lib/postgresql",
+      "mode": "rw",
+      "description": "Every database. PostgreSQL 19 writes its cluster to the 19/docker folder inside, so an upgrade to the next major version can sit next to it. Keep it mapped, and keep it on a pool such as the cache rather than the array.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "PostgreSQL Port",
+      "host": "5432",
+      "container": "5432",
+      "protocol": "tcp",
+      "description": "Where apps and clients such as psql, pgAdmin or DBeaver connect.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "Superuser Password",
+      "key": "POSTGRES_PASSWORD",
+      "value": null,
+      "description": "Required. The password of the superuser below. Read only on the very first start, when the cluster is created. To change it later, run ALTER USER in psql. Generate one with: openssl rand -hex 24",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Superuser Name",
+      "key": "POSTGRES_USER",
+      "value": "postgres",
+      "description": "The name of the superuser, created on the first start.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Initial Database",
+      "key": "POSTGRES_DB",
+      "value": null,
+      "description": "Optional. A database created on the first start. Left empty, it gets the superuser's name.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list PostgreSQL under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "PostgreSQL",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Relational database with pgvector",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "PostgreSQL",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/postgresql/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Relational database with pgvector",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}
