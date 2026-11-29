@@ -313,6 +313,13 @@ Passkey login for every app on your server that speaks OpenID Connect, with user
 
 <br clear="all">
 
+<img src=".github/readme-icons/qdrant.png" width="84" align="left" alt="Qdrant">
+
+**[Qdrant](https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/compose.yaml)<br>
+The vector database for RAG and semantic search, on the official image with storage and snapshots in appdata and a field for an API key.
+
+<br clear="all">
+
 <img src=".github/readme-icons/rustfs.png" width="84" align="left" alt="RustFS">
 
 **[RustFS](https://github.com/junkerderprovinz/unraid-apps/blob/main/rustfs/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/rustfs/compose.yaml)<br>

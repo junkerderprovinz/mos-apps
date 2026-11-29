@@ -152,6 +152,12 @@
   "prusaslicer": {
     "category": ["Productivity"]
   },
+  "qdrant": {
+    "category": ["Utilities"],
+    "set": {
+      "requires": "Set an API key below before you store anything. Without one, anyone on your network can read and delete your collections. Generate one in the MOS terminal with: openssl rand -hex 32"
+    }
+  },
   "rustdesk": {
     "category": ["Network", "Utilities"]
   },

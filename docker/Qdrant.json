@@ -1,0 +1,144 @@
+{
+  "name": "Qdrant",
+  "repo": "qdrant/qdrant:latest",
+  "registry": "https://hub.docker.com/r/qdrant/qdrant",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": null,
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:6333]/dashboard",
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/qdrant.png",
+  "category": [
+    "Utilities"
+  ],
+  "project": "https://qdrant.tech",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
+  "description": "Qdrant is a vector database. It stores embeddings together with a JSON payload and finds the closest matches in milliseconds. RAG pipelines look up their context there, and AI agents keep their long-term memory in it. This is the official qdrant/qdrant image, with the HTTP API and the web dashboard on port 6333 and gRPC on port 6334.Both folders Qdrant writes to are mapped to appdata: the collections in /qdrant/storage and the snapshots in /qdrant/snapshots. A snapshot you take lands next to your data and in your backups instead of inside the container, where the next update would delete it.Set an API key before you store anything. Without one, anyone on your network can read, change and delete every collection. Clients send the key in the api-key header or as a bearer token, and the dashboard asks for it once. A second, read-only key is there for apps that only search. The anonymous usage report Qdrant sends by default is turned off.Compared with the other Qdrant template in Community Applications, this one adds the gRPC port, the snapshots folder, fields for both API keys, the telemetry switch, a WebUI link to the dashboard and labels for dashboards such as Homepage and Glance.Detailed README (API key, connecting a client, snapshots and backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/qdrant/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Set an API key below before you store anything. Without one, anyone on your network can read and delete your collections. Generate one in the MOS terminal with: openssl rand -hex 32",
+  "paths": [
+    {
+      "name": "Storage",
+      "host": "/mnt/cache/appdata/qdrant/storage",
+      "container": "/qdrant/storage",
+      "mode": "rw",
+      "description": "Every collection with its vectors, payloads and indexes. Keep it mapped, or the collections are gone after the next recreate or update. A cache pool or SSD makes searches noticeably faster than the array.",
+      "required": true
+    },
+    {
+      "name": "Snapshots",
+      "host": "/mnt/cache/appdata/qdrant/snapshots",
+      "container": "/qdrant/snapshots",
+      "mode": "rw",
+      "description": "Where Qdrant writes the snapshots you create of a collection or of the whole storage. Mapped so they end up in appdata and your backups. Unmapped, they stay inside the container and an update deletes them.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI / API Port",
+      "host": "6333",
+      "container": "6333",
+      "protocol": "tcp",
+      "description": "The HTTP API and the web dashboard (at /dashboard). The Python, JavaScript and other client libraries connect here by default.",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "gRPC Port",
+      "host": "6334",
+      "container": "6334",
+      "protocol": "tcp",
+      "description": "The gRPC API. Only clients set to prefer gRPC use it, for example for large uploads. It takes the same API key.",
+      "required": false,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "API Key",
+      "key": "QDRANT__SERVICE__API_KEY",
+      "value": null,
+      "description": "Strongly recommended. Every request then has to send this key in the api-key header, and the dashboard asks for it once. Without it anyone on your network can read and delete your collections. Generate one with: openssl rand -hex 32",
+      "required": false,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Read-only API Key",
+      "key": "QDRANT__SERVICE__READ_ONLY_API_KEY",
+      "value": null,
+      "description": "Optional. A second key that can search and read but not write or delete, for an app that only queries. Set it together with the API Key above: on its own, nothing can write at all.",
+      "required": false,
+      "mask": true,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Disable Telemetry",
+      "key": "QDRANT__TELEMETRY_DISABLED",
+      "value": "true",
+      "description": "Qdrant sends an anonymous usage report to its developers unless this is true. Set it to false if you want to send it.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Link",
+      "key": "homepage.href",
+      "value": "",
+      "description": "The address you open Qdrant at in your browser, for example http://192.168.1.10:6333/dashboard. Dashboards that read container labels link to it."
+    },
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Qdrant under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Qdrant",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Vector database for semantic search",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Qdrant",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/qdrant/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Vector database for semantic search",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}
