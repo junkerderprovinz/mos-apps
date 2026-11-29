@@ -131,6 +131,9 @@
     "category": ["Productivity"],
     "note": "On MOS: n8n runs as user 1000 and cannot write to a folder that is created for it as root. Before the first start, open the MOS terminal and run: mkdir -p /mnt/cache/appdata/n8n/files && chown -R 1000:1000 /mnt/cache/appdata/n8n"
   },
+  "obsidian": {
+    "category": ["Productivity"]
+  },
   "opencloud": {
     "category": ["Hosting", "Productivity"]
   },
