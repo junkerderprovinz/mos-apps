@@ -1,0 +1,90 @@
+{
+  "name": "Redis",
+  "repo": "redis:8",
+  "registry": "https://hub.docker.com/_/redis",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": null,
+  "post_parameters": "redis-server --appendonly yes",
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/redis.png",
+  "category": [
+    "Utilities"
+  ],
+  "project": "https://redis.io",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/redis/README.md",
+  "description": "Redis is the in-memory data store that apps such as Nextcloud, Immich, Paperless-ngx and Authentik use as their cache, queue and session store. Redis 8 also brings JSON, time series and vector search, so it can serve as a small vector store for AI tools too. This is the official redis image on the 8 tag, which follows every Redis 8 release, with the server on port 6379.\n\nThe data lives in /data, which is mapped to appdata, and append-only persistence is switched on with redis-server --appendonly yes in Post Arguments. Redis then logs every write to disk, so a restart or an update loses at most about one second of writes instead of everything since the last snapshot.\n\nThere is no password by default, so anyone on your network can read and change the data. To require one, add --requirepass followed by the password to Post Arguments.\n\nDetailed README (password, connecting, persistence, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/redis/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Redis has no password by default. To require one, add --requirepass followed by the password to the post parameters, for example: redis-server --appendonly yes --requirepass yourpassword",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/redis",
+      "container": "/data",
+      "mode": "rw",
+      "description": "The snapshot and the append-only log. Keep it mapped, or the data is gone after the next recreate or update.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Redis Port",
+      "host": "6379",
+      "container": "6379",
+      "protocol": "tcp",
+      "description": "Where apps and clients such as redis-cli or Redis Insight connect.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Redis under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Redis",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "In-memory data store",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Redis",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/redis/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "In-memory data store",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}

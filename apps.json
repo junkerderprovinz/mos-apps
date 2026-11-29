@@ -176,6 +176,12 @@
       "requires": "Set an API key below before you store anything. Without one, anyone on your network can read and delete your collections. Generate one in the MOS terminal with: openssl rand -hex 32"
     }
   },
+  "redis": {
+    "category": ["Utilities"],
+    "set": {
+      "requires": "Redis has no password by default. To require one, add --requirepass followed by the password to the post parameters, for example: redis-server --appendonly yes --requirepass yourpassword"
+    }
+  },
   "rustdesk": {
     "category": ["Network", "Utilities"]
   },
