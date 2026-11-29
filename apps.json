@@ -67,6 +67,9 @@
   "castleparcel": {
     "category": ["Utilities", "Productivity"]
   },
+  "chroma": {
+    "category": ["Utilities"]
+  },
   "couchdb": {
     "category": ["Utilities"]
   },

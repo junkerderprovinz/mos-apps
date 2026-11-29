@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/junkerderprovinz/mos-apps/actions/workflows/generate.yml"><img src="https://img.shields.io/github/actions/workflow/status/junkerderprovinz/mos-apps/generate.yml?branch=main&label=Generate&style=for-the-badge&logo=githubactions&logoColor=white" alt="Generate" height="36"></a>&nbsp;
-  <a href="#apps"><img src="https://img.shields.io/badge/Templates-49-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
+  <a href="#apps"><img src="https://img.shields.io/badge/Templates-50-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Templates" height="36"></a>&nbsp;
   <a href="https://github.com/junkerderprovinz/mos-apps/commits/main"><img src="https://img.shields.io/github/last-commit/junkerderprovinz/mos-apps?branch=main&style=for-the-badge&logo=git&logoColor=white&label=Updated" alt="Last commit" height="36"></a>&nbsp;
   <a href="https://github.com/mos-nas/mos-releases"><img src="https://img.shields.io/badge/MOS-Hub-1a1a1a?style=for-the-badge&logoColor=white" alt="MOS Hub" height="36"></a>&nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="License" height="36"></a>
@@ -284,6 +284,13 @@ WordCraft on a Selkies web desktop, a word processor in the browser that opens a
 ## Wrappers
 
 *Thin templates over a third-party upstream image (no custom build). Full docs in each app's folder below.*
+
+<img src=".github/readme-icons/chroma.png" width="84" align="left" alt="Chroma">
+
+**[Chroma](https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/README.md)** · [Docker compose](https://github.com/junkerderprovinz/unraid-apps/blob/main/chroma/compose.yaml)<br>
+The embedding database many RAG tutorials start with, on the official image with /data, the folder the current server writes to, in appdata.
+
+<br clear="all">
 
 <img src=".github/readme-icons/couchdb.png" width="84" align="left" alt="CouchDB">
 
