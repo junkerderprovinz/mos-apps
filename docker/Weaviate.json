@@ -1,0 +1,200 @@
+{
+  "name": "Weaviate",
+  "repo": "semitechnologies/weaviate:latest",
+  "registry": "https://hub.docker.com/r/semitechnologies/weaviate",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "sh",
+  "privileged": false,
+  "extra_parameters": null,
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": null,
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/weaviate.png",
+  "category": [
+    "Utilities"
+  ],
+  "project": "https://weaviate.io",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/README.md",
+  "description": "Weaviate is a vector database that stores your objects together with their embeddings and searches them by meaning, by keyword or both at once. RAG pipelines, semantic search and AI agents use it to find the right context. This is the official Weaviate image, with the REST API on port 8080 and gRPC on port 50051. The current Python and TypeScript clients need both.\n\nAll data lives in /var/lib/weaviate, which is mapped to appdata. The node name is fixed to node1, because Weaviate's cluster state remembers it. With the default name, which changes on every recreate, the restarted container would no longer find its own data.\n\nAn API key is required. Anonymous access is off, so every request has to send the key as a bearer token. No vectorizer model is bundled. You can send your own vectors, or let Weaviate call a model you already run, for example an embedding model in Ollama, through its text2vec-ollama module.\n\nWeaviate's anonymous usage report is turned off.\n\nDetailed README (API key, connecting a client, Ollama, backups, updating): https://github.com/junkerderprovinz/unraid-apps/blob/main/weaviate/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Set an API key below before the first start. Weaviate refuses every request without it. Generate one in the MOS terminal with: openssl rand -hex 32",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/weaviate",
+      "container": "/var/lib/weaviate",
+      "mode": "rw",
+      "description": "Every collection with its objects, vectors and indexes, plus the cluster state. Keep it mapped, or everything is gone after the next recreate or update. A pool such as the cache makes searches much faster than the array.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "REST API Port",
+      "host": "8080",
+      "container": "8080",
+      "protocol": "tcp",
+      "description": "The REST and GraphQL API. Clients connect here, together with the gRPC port.",
+      "required": true,
+      "mask": false
+    },
+    {
+      "name": "gRPC Port",
+      "host": "50051",
+      "container": "50051",
+      "protocol": "tcp",
+      "description": "The gRPC API. The current Python and TypeScript clients use it for every search and import, so keep it mapped.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "API Key",
+      "key": "AUTHENTICATION_APIKEY_ALLOWED_KEYS",
+      "value": null,
+      "description": "Required. Clients send it as Authorization: Bearer followed by the key. Several keys can be listed, separated by commas. Generate one with: openssl rand -hex 32",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "API Key User",
+      "key": "AUTHENTICATION_APIKEY_USERS",
+      "value": "admin",
+      "description": "The user name the API key stands for in Weaviate's logs. With several keys, give one name for all of them or one name per key, in the same order.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "API Key Authentication",
+      "key": "AUTHENTICATION_APIKEY_ENABLED",
+      "value": "true",
+      "description": "Turns the API key check on. Leave it on.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Anonymous Access",
+      "key": "AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED",
+      "value": "false",
+      "description": "With true, requests without a key are let in too, and anyone on your network can read and delete your data.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Data Path",
+      "key": "PERSISTENCE_DATA_PATH",
+      "value": "/var/lib/weaviate",
+      "description": "Where Weaviate writes inside the container. Leave it on the folder mapped above.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Node Name",
+      "key": "CLUSTER_HOSTNAME",
+      "value": "node1",
+      "description": "The name Weaviate stores its cluster state under. Keep it fixed: if it changes, Weaviate no longer finds its existing data.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Default Vectorizer",
+      "key": "DEFAULT_VECTORIZER_MODULE",
+      "value": "none",
+      "description": "With none, each collection either brings its own vectors or names its vectorizer, such as text2vec-ollama, when you create it.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Modules",
+      "key": "ENABLE_MODULES",
+      "value": "text2vec-ollama,generative-ollama",
+      "description": "Modules that talk to a model you run yourself. The Ollama pair lets a collection embed and generate with models in your own Ollama. Nothing is sent anywhere until a collection names a module.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "API-based Modules",
+      "key": "ENABLE_API_BASED_MODULES",
+      "value": "true",
+      "description": "Lets collections use hosted model providers such as OpenAI, Cohere or Google with your own key for them. Nothing is sent anywhere until a collection names one.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Disable Telemetry",
+      "key": "DISABLE_TELEMETRY",
+      "value": "true",
+      "description": "Weaviate sends an anonymous usage report to its developers unless this is true.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Weaviate under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Weaviate",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Vector database for semantic search",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Weaviate",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/weaviate/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Vector database for semantic search",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}

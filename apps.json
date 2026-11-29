@@ -206,6 +206,12 @@
   "versitygw": {
     "category": ["Backup", "Hosting"]
   },
+  "weaviate": {
+    "category": ["Utilities"],
+    "set": {
+      "requires": "Set an API key below before the first start. Weaviate refuses every request without it. Generate one in the MOS terminal with: openssl rand -hex 32"
+    }
+  },
   "wordcraft": {
     "category": ["Productivity"]
   }
