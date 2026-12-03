@@ -262,6 +262,26 @@
       "default": null
     },
     {
+      "name": "Virus scanner URL",
+      "key": "VIRUS_SCAN_URL",
+      "value": null,
+      "description": "Optional: ICAP address of a ClamAV container, for example icap://opencloud-clamav:1344. Run the image opencloudeu/clamav-icap on the same custom Docker network as OpenCloud and use its container name. OpenCloud then checks every upload there before it shows up. Left empty, uploads are not scanned. The guide's virus scanning section lists the scanner's settings.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Virus scan size limit",
+      "key": "ANTIVIRUS_MAX_SCAN_SIZE",
+      "value": null,
+      "description": "How much of each file the virus scan reads, for example 25MiB. Keep it at the scanner's limit: opencloudeu/clamav-icap scans up to 25 MB unless you raised MaxFileSize, MaxScanSize and StreamMaxLength in a clamd.conf of your own (see the guide). A scan can take several times this much memory. Left empty, OpenCloud reads up to 100MB.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
       "name": "Login provider URL",
       "key": "OIDC_ISSUER",
       "value": null,
