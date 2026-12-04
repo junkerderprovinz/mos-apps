@@ -39,6 +39,15 @@
       "description": "Plain HTTP for a reverse proxy in front. Point the proxy at this port and allow WebSocket upgrades on /relay/connect. /health answers with the status and version.",
       "required": false,
       "mask": false
+    },
+    {
+      "name": "Direct Links Port (plain, UDP)",
+      "host": "8760",
+      "container": "8760",
+      "protocol": "udp",
+      "description": "Tells your devices their public address, so they can try to reach each other directly. Forward UDP on the port your instances dial, 443 for an https address, to this port. Without it, devices still reach each other through the relay.",
+      "required": false,
+      "mask": false
     }
   ],
   "variables": [
