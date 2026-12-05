@@ -55,6 +55,15 @@
       "description": "The port of the web interface. Until a password is set under Settings, Security, anyone who can reach it can use it, so do not forward it from the internet.",
       "required": true,
       "mask": false
+    },
+    {
+      "name": "Direct Links Port (UDP)",
+      "host": "8749",
+      "container": "8749",
+      "protocol": "udp",
+      "description": "Only with Instance as relay switched on. Tells your instances their public address, so they can try to reach each other directly. Forward UDP on the port your instances dial, 443 for an https address, to this port. Without it, instances still reach each other through the relay.",
+      "required": false,
+      "mask": false
     }
   ],
   "variables": [
