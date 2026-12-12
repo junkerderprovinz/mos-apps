@@ -1,0 +1,182 @@
+{
+  "name": "Paperclip",
+  "repo": "ghcr.io/paperclipai/paperclip:latest",
+  "registry": "https://github.com/paperclipai/paperclip/pkgs/container/paperclip",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--memory=4g --pids-limit=2048 --stop-timeout=90",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3100]/",
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/paperclip.png",
+  "category": [
+    "AI",
+    "Productivity"
+  ],
+  "project": "https://paperclip.ing",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md",
+  "description": "Paperclip runs a team of AI agents like a small company. Each agent has a role, a manager and a monthly budget. Work arrives as tickets, every run lands in an activity log, and the dashboard shows what each agent is doing and what it has cost so far. Claude Code, Codex, OpenCode and Gemini CLI come preinstalled in the image, so an agent can use your subscription or an API key without any further setup. This is the official ghcr.io/paperclipai/paperclip image with its built-in database, on port 3100.\n\nBefore the first start, set the Public URL to the address you open Paperclip at, for example http://192.168.1.10:3100. Paperclip refuses every other hostname. Then open the WebUI straight away, create your account and click Claim this instance: the first account to do that becomes the admin.\n\nAgents work with real rights. They run shell commands, change code in their workspaces and use the subscriptions, keys and repository access you give them. Keep the instance on your LAN (Exposure private), set a budget for every agent, and only hand over access a task needs. Everything Paperclip keeps, the database, the agent workspaces and the key that encrypts stored secrets, lives in /paperclip in appdata.\n\nDetailed README (first start, connecting Claude or Codex, budgets, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/paperclip/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "Set the Public URL to the address you open Paperclip at, and generate both secrets in the Unraid terminal, each with its own run of: openssl rand -hex 32. After the first start, open the WebUI and claim the instance right away. The image is large (about 17 GB unpacked), so the first pull takes a while.",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/paperclip",
+      "container": "/paperclip",
+      "mode": "rw",
+      "description": "Everything Paperclip keeps: the built-in database and its hourly backups, the agent workspaces with their git checkouts, uploads, and the master key for stored secrets. A cache pool or SSD is noticeably faster than the array. The container makes this folder owned by UID 1000 on every start.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "WebUI Port",
+      "host": "3100",
+      "container": "3100",
+      "protocol": "tcp",
+      "description": "The web interface and the API. If you change the host port, change the Public URL to match.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "Public URL",
+      "key": "PAPERCLIP_PUBLIC_URL",
+      "value": null,
+      "description": "The address you open Paperclip at, with the port, for example http://192.168.1.10:3100 or https://paperclip.example.lan behind a reverse proxy. Paperclip answers every other hostname with 403. Add further names under Allowed Hostnames.",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Auth Secret",
+      "key": "BETTER_AUTH_SECRET",
+      "value": null,
+      "description": "Signs the login sessions. Generate it once with: openssl rand -hex 32. Keep it: a new value logs everybody out.",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Tool Action Signing Secret",
+      "key": "PAPERCLIP_TOOL_ACTION_SIGNING_SECRET",
+      "value": null,
+      "description": "Signs the tool actions you approve, separately from the sessions. Generate its own value with: openssl rand -hex 32. Change it only when no approval is waiting, or pending approvals stop matching.",
+      "required": true,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Exposure",
+      "key": "PAPERCLIP_DEPLOYMENT_EXPOSURE",
+      "value": "private",
+      "description": "private keeps Paperclip on your LAN and lets the first signed-in account claim the instance in the browser. public is for an instance reachable from the internet, behind HTTPS, and needs the command-line invite from the README to set up the admin. Stay on private unless you know you need public.",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Anthropic API Key",
+      "key": "ANTHROPIC_API_KEY",
+      "value": null,
+      "description": "Optional. An API key for Claude agents. You can also connect a Claude subscription or add keys later in the web interface (Apps, Connections). Set a spending limit on the key itself as well.",
+      "required": false,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "OpenAI API Key",
+      "key": "OPENAI_API_KEY",
+      "value": null,
+      "description": "Optional. An API key for Codex agents. A ChatGPT subscription can be connected in the web interface instead.",
+      "required": false,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Allowed Hostnames",
+      "key": "PAPERCLIP_ALLOWED_HOSTNAMES",
+      "value": null,
+      "description": "Further hostnames Paperclip accepts besides the one in the Public URL, comma-separated, for example a Tailscale name or the server's local DNS name. Hostnames only, without http:// or a port.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Deployment Mode",
+      "key": "PAPERCLIP_DEPLOYMENT_MODE",
+      "value": "authenticated",
+      "description": "Leave it on authenticated, which asks everybody to sign in. The other mode, local_trusted, skips the login and only listens inside the container, so the WebUI would not open at all.",
+      "required": true,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Disable Telemetry",
+      "key": "PAPERCLIP_TELEMETRY_DISABLED",
+      "value": "1",
+      "description": "Paperclip sends anonymous usage statistics to its developers unless this is 1. Set it to 0 if you want to send them.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Paperclip under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Paperclip",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Tickets, budgets and an org chart for AI agents",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Paperclip",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/paperclip/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Tickets, budgets and an org chart for AI agents",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}

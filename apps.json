@@ -149,6 +149,9 @@
   "opencloud": {
     "category": ["Hosting", "Productivity"]
   },
+  "paperclip": {
+    "category": ["AI", "Productivity"]
+  },
   "parleyport": {
     "category": ["Network"]
   },
