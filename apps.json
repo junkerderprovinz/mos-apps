@@ -150,7 +150,10 @@
     "category": ["Hosting", "Productivity"]
   },
   "paperclip": {
-    "category": ["AI", "Productivity"]
+    "category": ["AI", "Productivity"],
+    "set": {
+      "requires": "Set the Public URL to the address you open Paperclip at, and generate both secrets in the MOS terminal, each with its own run of: openssl rand -hex 32. After the first start, open the WebUI and claim the instance right away. The image is large (about 17 GB unpacked), so the first pull takes a while."
+    }
   },
   "parleyport": {
     "category": ["Network"]
