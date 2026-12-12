@@ -303,6 +303,16 @@
       "default": null
     },
     {
+      "name": "AI agents",
+      "key": "AGENTS_ENABLED",
+      "value": "false",
+      "description": "true turns on Securo's AI assistant. Add a provider afterwards under Agents in Securo, such as a local Ollama at http://192.168.x.x:11434 or an OpenAI key.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
       "name": "Open Exchange Rates app ID",
       "key": "OPENEXCHANGERATES_APP_ID",
       "value": null,
