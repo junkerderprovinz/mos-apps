@@ -143,7 +143,7 @@
       "name": "UI Scale (JD_UI_SCALE)",
       "key": "JD_UI_SCALE",
       "value": null,
-      "description": "Optional HiDPI scaling for the whole JDownloader UI (e.g. 1.5 or 2). Leave empty for 1x. On a streamed Selkies desktop, zooming the browser upscales the video stream and blurs the text; setting JD_UI_SCALE instead renders the UI larger at full pixel density, so text stays crisp at the desktop's native resolution with the browser at 100%. Restart the container after changing it.",
+      "description": "Optional scaling for the whole JDownloader UI (e.g. 1.5 or 2). Leave empty for 1x. It applies to every browser that opens the WebUI, so leave it empty if you use displays with different scaling: the image already keeps JDownloader the same size on a 100 % desktop and on a 200 % laptop. Set it together with HiDPI in the Selkies sidebar if you only use high-resolution displays and want sharper text. Restart the container after changing it.",
       "required": false,
       "mask": false,
       "display": "advanced",
