@@ -110,7 +110,10 @@
     "category": ["Media"]
   },
   "happier": {
-    "category": ["AI", "Productivity"]
+    "category": ["AI", "Productivity"],
+    "set": {
+      "extra_parameters": "--user 0:0 --memory=512m"
+    }
   },
   "jdownloader": {
     "category": ["Downloader"]
@@ -168,7 +171,10 @@
     "category": ["Media"]
   },
   "pocket-id": {
-    "category": ["Security", "Network"]
+    "category": ["Security", "Network"],
+    "set": {
+      "extra_parameters": "--user 0:0"
+    }
   },
   "postgresql": {
     "category": ["Utilities"],
