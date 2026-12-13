@@ -1,0 +1,152 @@
+{
+  "name": "Happier Server",
+  "repo": "happierdev/relay-server:stable",
+  "registry": "https://hub.docker.com/r/happierdev/relay-server",
+  "network": "bridge",
+  "custom_ip": null,
+  "default_shell": "bash",
+  "privileged": false,
+  "extra_parameters": "--user 99:100 --memory=512m",
+  "post_parameters": null,
+  "cpu_set": null,
+  "web_ui_url": "http://[IP]:[PORT:3005]/",
+  "icon": "https://raw.githubusercontent.com/junkerderprovinz/mos-apps/main/images/happier.png",
+  "category": [
+    "AI",
+    "Productivity"
+  ],
+  "project": "https://happier.dev",
+  "support": "https://github.com/junkerderprovinz/unraid-apps/issues",
+  "readme_url": "https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/README.md",
+  "description": "Happier lets you follow and steer coding agents such as Claude Code, Codex and OpenCode from your phone, the desktop app or a browser, while the agents keep running on your own computers. This template runs the relay, the small server that keeps those devices in sync, and it serves the Happier web app as well. Session content is encrypted on your devices before it leaves them, so the relay stores ciphertext it cannot read. This is the official happierdev/relay-server image on the stable tag, with its SQLite database in appdata and nothing else to set up, on port 3005.\n\nThe web app and the phone apps need the relay at an HTTPS address. Put it behind your reverse proxy with WebSocket support, or behind Tailscale Serve, and enter that address as Public URL and Web App URL. Then create your account there, add your phone, and point every computer that runs agents at the relay with: happier setup --relay https://your-relay-address\n\nAnyone who can reach the relay can create an account on it. Keep it on your LAN or behind a VPN, and do not forward port 3005. The appdata folder holds the database and the master secret, so keep your backups of it private.\n\nDetailed README (HTTPS, connecting the phone and the CLI, security, backups): https://github.com/junkerderprovinz/unraid-apps/blob/main/happier/README.md",
+  "donate": "https://buymeacoffee.com/junkerderprovinz",
+  "requires": "An HTTPS address for the relay, from a reverse proxy with WebSocket support or from Tailscale Serve. Browsers only run the Happier web app over HTTPS, and the phone apps and the CLI connect to that address. Set Public URL and Web App URL to it before the first start.",
+  "paths": [
+    {
+      "name": "Data",
+      "host": "/mnt/cache/appdata/happier",
+      "container": "/data",
+      "mode": "rw",
+      "description": "Everything the relay keeps: the SQLite database, uploaded files and, if Master Secret is empty, the generated secret in handy-master-secret.txt. The container runs as 99:100 (nobody:users), so this folder has to be writable for that user.",
+      "required": true
+    }
+  ],
+  "ports": [
+    {
+      "name": "Relay Port",
+      "host": "3005",
+      "container": "3005",
+      "protocol": "tcp",
+      "description": "The API, the realtime connection the apps and computers keep open, and the built-in web app. Point your reverse proxy here, with WebSocket support switched on.",
+      "required": true,
+      "mask": false
+    }
+  ],
+  "variables": [
+    {
+      "name": "Public URL",
+      "key": "HAPPIER_PUBLIC_SERVER_URL",
+      "value": null,
+      "description": "The HTTPS address your phone and your computers reach the relay at, for example https://happier.example.lan. The relay puts it into QR codes and pairing links. Without it, those links leave the address out and you type it in by hand on every device.",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Web App URL",
+      "key": "HAPPIER_WEBAPP_URL",
+      "value": null,
+      "description": "The address of the web app. The relay serves it itself, so this is usually the same as the Public URL. Left empty, the relay sends people to the hosted web app at cloud.happier.dev.",
+      "required": true,
+      "mask": false,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Master Secret",
+      "key": "HANDY_MASTER_SECRET",
+      "value": null,
+      "description": "Optional. Signs the logins of your devices and encrypts the tokens the relay keeps for you. Left empty, the relay creates one on the first start and stores it in appdata. To set your own, generate it with: openssl rand -hex 32. Keep it: a new value logs out every device.",
+      "required": false,
+      "mask": true,
+      "display": "always",
+      "default": null
+    },
+    {
+      "name": "Anonymous Signup",
+      "key": "AUTH_ANONYMOUS_SIGNUP_ENABLED",
+      "value": "true",
+      "description": "true lets anyone who reaches the relay create an account, which is also how you create your own. Once your account exists you can set it to false: existing accounts keep working and new ones are refused.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Trusted Proxy",
+      "key": "HAPPIER_SERVER_TRUST_PROXY",
+      "value": null,
+      "description": "The IP address of your reverse proxy, for example 192.168.1.20. The relay then takes the client address from the forwarded headers, which its rate limits rely on. Leave it empty without a proxy.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Instance Heartbeat",
+      "key": "HAPPIER_INSTANCE_PING",
+      "value": "0",
+      "description": "Unless this is 0, the relay sends the Happier developers one anonymous heartbeat a day with a random instance ID, the version, the database type and the operating system. Set it to 1 if you want to send it.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    }
+  ],
+  "devices": [],
+  "labels": [
+    {
+      "name": "Dashboard Group",
+      "key": "homepage.group",
+      "value": "Tools",
+      "description": "The section dashboards that read container labels list Happier under."
+    },
+    {
+      "name": "Dashboard Name",
+      "key": "homepage.name",
+      "value": "Happier Server",
+      "description": "The name dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Icon",
+      "key": "homepage.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png",
+      "description": "The logo dashboards that read container labels show."
+    },
+    {
+      "name": "Dashboard Description",
+      "key": "homepage.description",
+      "value": "Relay for coding agents on your phone",
+      "description": "The short line dashboards that read container labels show under the name."
+    },
+    {
+      "name": "Alt Dashboard Name",
+      "key": "glance.name",
+      "value": "Happier Server",
+      "description": "The same name under the glance.* keys, which other dashboards read."
+    },
+    {
+      "name": "Alt Dashboard Icon",
+      "key": "glance.icon",
+      "value": "https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/happier/icon.png",
+      "description": "The same logo under the glance.* keys."
+    },
+    {
+      "name": "Alt Dashboard Description",
+      "key": "glance.description",
+      "value": "Relay for coding agents on your phone",
+      "description": "The same short line under the glance.* keys."
+    }
+  ]
+}
