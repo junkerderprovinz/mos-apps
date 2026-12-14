@@ -139,6 +139,26 @@
       "mask": false,
       "display": "advanced",
       "default": null
+    },
+    {
+      "name": "Fallback Repositories",
+      "key": "FALLBACK_REPOS",
+      "value": null,
+      "description": "Public repositories whose Linux jobs come here while all of GitHub's hosted runners are busy, written like Repositories. Empty turns the fallback off. The token needs Variables: Read and write and Actions: Read on them.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
+      "name": "Fallback Label",
+      "key": "FALLBACK_LABEL",
+      "value": "fallback",
+      "description": "Label of the fallback runner. While the fallback is on, the Actions variable CI_RUNNER in those repositories holds this label, so a workflow that reads it in runs-on sends its jobs here.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
     }
   ],
   "devices": [],
