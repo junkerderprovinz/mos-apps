@@ -102,6 +102,16 @@
       "mask": false,
       "display": "advanced",
       "default": null
+    },
+    {
+      "name": "Metrics",
+      "key": "METRICS_ENABLED",
+      "value": "false",
+      "description": "true starts a Prometheus metrics server on port 9090 inside the container. It has no login, so leave it false unless you scrape it and keep that port on your own network.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
     }
   ],
   "devices": [],
