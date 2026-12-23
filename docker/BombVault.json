@@ -19,14 +19,14 @@
   "readme_url": "https://github.com/junkerderprovinz/bombvault/blob/main/README.md",
   "description": "On MOS: Host Data is the cache pool (/mnt/cache), so BombVault reaches every container whose appdata lives there and writes its backups there too. The Unraid flash backup and Unraid notifications do not exist on MOS. VM and ZFS backups run over SSH: enable SSH under Settings, Network, Network Services and add BombVault's key (Settings, Integrations, Host SSH) to root's authorized_keys.\n\nThe best and only backup tool you'll ever need for Unraid.\n\nOne-click backup and full disaster recovery for your Docker containers, VMs, the flash USB, ZFS datasets and any folders you point it at, powered by restic.\n\nThe restore is the star: a backed-up container or VM reappears in the Docker or VM tab exactly as before, with no reinstall and no reconfiguration. Incremental, deduplicated and always encrypted, with off-site repos (including immutable, ransomware-resistant append-only copies with tamper verification), retention, file-level restore, restore from another BombVault server, live restore progress and cancel, integrity checks and off-site DR drills, scheduling and pre/post-backup hooks, all configured in the WebUI. A single \"Backup Everything\" pass covers containers, VMs, flash, folders, ZFS datasets and BombVault's own config in one run, so one ping afterwards tells you the whole server is protected.\n\nFull documentation: https://junkerderprovinz.github.io/bombvault/",
   "donate": "https://buymeacoffee.com/junkerderprovinz",
-  "requires": "Set APP_KEY to 64 lowercase hex characters before the first start, for example from the MOS terminal: openssl rand -hex 32. Keep it safe: without it the encrypted backups cannot be restored.",
+  "requires": null,
   "paths": [
     {
       "name": "Config",
       "host": "/mnt/cache/appdata/bombvault",
       "container": "/config",
       "mode": "rw",
-      "description": "BombVault's own state (SQLite DB, TLS cert, restic cache).",
+      "description": "BombVault's own state (SQLite DB, its key in app.key, TLS cert, restic cache). Keep this folder, and download the recovery kit under Settings, Restore.",
       "required": true
     },
     {
@@ -83,16 +83,6 @@
       "description": "Serve plain HTTP instead of HTTPS — only for use behind a TLS-terminating reverse proxy. false = HTTPS (recommended); true = plain HTTP on the HTTP port above. NOTE: when true, the WebUI link still points to HTTPS — open http://[IP]:[PORT:3000]/ instead (or set the container's WebUI to it).",
       "required": false,
       "mask": false,
-      "display": "always",
-      "default": null
-    },
-    {
-      "name": "APP_KEY",
-      "key": "APP_KEY",
-      "value": null,
-      "description": "REQUIRED. 64 lowercase hex chars: openssl rand -hex 32. Master key for secrets and the derived restic password; losing it makes encrypted backups unrecoverable.",
-      "required": true,
-      "mask": true,
       "display": "always",
       "default": null
     },

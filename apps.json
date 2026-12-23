@@ -9,8 +9,7 @@
     ],
     "note": "On MOS: Host Data is the cache pool (/mnt/cache), so BombVault reaches every container whose appdata lives there and writes its backups there too. The Unraid flash backup and Unraid notifications do not exist on MOS. VM and ZFS backups run over SSH: enable SSH under Settings, Network, Network Services and add BombVault's key (Settings, Integrations, Host SSH) to root's authorized_keys.",
     "set": {
-      "extra_parameters": "--restart=unless-stopped --hostname=bombvault --add-host=host.docker.internal:host-gateway",
-      "requires": "Set APP_KEY to 64 lowercase hex characters before the first start, for example from the MOS terminal: openssl rand -hex 32. Keep it safe: without it the encrypted backups cannot be restored."
+      "extra_parameters": "--restart=unless-stopped --hostname=bombvault --add-host=host.docker.internal:host-gateway"
     },
     "paths": {
       "/host/user": "/mnt/cache"
