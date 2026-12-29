@@ -117,6 +117,16 @@
       "default": null
     },
     {
+      "name": "Reverse Proxy",
+      "key": "TRUSTED_PROXY",
+      "value": null,
+      "description": "Leave this empty if you open BombVault directly. Behind a proxy such as Nginx Proxy Manager, enter the address of the proxy, for example 192.168.1.20 or 10.0.0.0/8, and separate several with commas. Without it, ten wrong passwords from one person lock everybody out for up to 15 minutes.",
+      "required": false,
+      "mask": false,
+      "display": "advanced",
+      "default": null
+    },
+    {
       "name": "Host SSH: Address",
       "key": "LIBVIRT_HOST",
       "value": "192.168.x.x",
