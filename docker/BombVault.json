@@ -58,7 +58,7 @@
     },
     {
       "name": "WebUI Port (HTTP)",
-      "host": "3000",
+      "host": "3442",
       "container": "3000",
       "protocol": "tcp",
       "description": "Plain-HTTP port. Only used when HTTP_ONLY is set to true (i.e. behind a TLS-terminating reverse proxy). Leave at the default otherwise.",
